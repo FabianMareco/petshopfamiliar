@@ -43,3 +43,11 @@
 - **La limpieza corre al abrir «Hoy»:** archiva pedidos vencidos hace una semana y borra comprobantes de más de 90 días. El plan gratuito no necesita así una tarea programada.
 - **Los usuarios nuevos reciben un enlace para elegir su contraseña.** Nadie más la conoce.
 - **«Dejar así» en «Para completar».** Varios valores iniciales son una decisión válida (sin mínimo de compra, 24 horas para transferir) y la tarjeta tiene que poder vaciarse.
+
+## Fase 4: clientes, compras, ferias y números
+
+- **«Vuelven a comprar» deja afuera a quien compró hace menos de 60 días y todavía no volvió.** Contarlo como perdido bajaría el número cada vez que entra un cliente nuevo.
+- **Un pedido sin costo cargado suma en ventas y no en ganancia,** y la pantalla lo avisa. Suponer un costo sería inventar.
+- **Ventas y ganancia van en dos gráficos,** cada uno con su escala y una sola serie, más una tabla con los mismos datos.
+- **Si llega una compra con un encargo, el encargo pasa solo a «llegó»** y ofrece el mensaje para avisar.
+- **La lista «Para avisar hoy» se corta a los 14 días** de terminada la bolsa: después ya compró en otro lado y el mensaje molesta.
