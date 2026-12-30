@@ -1,0 +1,47 @@
+{
+  "name": "pet-shop-family",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "emuladores": "firebase emulators:start --only auth,firestore --project demo-petshop",
+    "datos:cargar": "tsx scripts/cargar-datos.ts",
+    "usuario:crear": "tsx scripts/crear-usuario.ts",
+    "copia": "tsx scripts/copia-seguridad.ts",
+    "local": "node scripts/local.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2.12.1",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "motion": "^15.0.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "firebase-tools": "^15.40.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.18",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
