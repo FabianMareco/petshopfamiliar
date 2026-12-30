@@ -86,6 +86,7 @@ export interface SitioPublico {
   retiro: { local: boolean; feria: boolean };
   kilo: boolean;
   plazoHoras: number;
+  diasGuardaComprobantes: number;
   textos: { bajada: string; nosotros: string; avisoPrecios: string; reparto: string; envioLejos: string; feriasDomingo: string };
 }
 export async function armarSitio(a: Almacen): Promise<SitioPublico> {
@@ -107,6 +108,7 @@ export async function armarSitio(a: Almacen): Promise<SitioPublico> {
     retiro: s.retiro,
     kilo: f.habilitado,
     plazoHoras: s.mediosPago.transferencia.plazoHoras,
+    diasGuardaComprobantes: s.diasGuardaComprobantes,
     textos: {
       bajada: textoSitio(s, "bajada"),
       nosotros: textoSitio(s, "nosotros"),

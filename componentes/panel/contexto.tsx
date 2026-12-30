@@ -4,7 +4,7 @@ import { createContext, useContext, useRef, type ComponentProps, type ReactNode,
 import { useEnvio } from "@/componentes/ui/useEnvio";
 import type { Rol } from "@/lib/dominio/tipos";
 import type { EntradaDe, NombreAccion, SalidaDe } from "@/lib/panel/acciones";
-import type { Resultado } from "@/lib/servidor/pedido";
+import type { Resultado } from "@/lib/servicios/resolver";
 
 export interface Panel {
   /** "/panel" o "/demo". Las mismas pantallas sirven para los dos. */

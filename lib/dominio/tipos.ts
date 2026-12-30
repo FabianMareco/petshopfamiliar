@@ -293,6 +293,7 @@ export interface Sitio {
   zonas: Zona[];
   textos: Record<string, string>;
   textosWhatsapp: Record<string, string>;
+  textosPiezas: Record<string, string>;
   diasGuardaComprobantes: number;
   avisoKiloOcultoHasta: string | null;
   /** Pendientes que la familia decidió dejar como están. */

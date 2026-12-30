@@ -94,6 +94,7 @@ export function CatalogoConFiltros({ productos, whatsapp }: { productos: Product
           )}
         </div>
       </div>
+      {lista.length > 0 && <h2 className="sr-only">Resultados</h2>}
       {lista.length ? (
         <ul className="grid grid-cols-1 gap-3 min-[26rem]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {lista.map((p) => <li key={p.id}><TarjetaProducto producto={p} /></li>)}

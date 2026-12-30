@@ -1,0 +1,55 @@
+import { expect, test } from "@playwright/test";
+import { entrarAlPanel } from "./apoyo";
+
+test("suspender una feria la saca de la página; volver a ponerla la muestra", async ({ page }) => {
+  await entrarAlPanel(page);
+  await page.goto("/panel/ferias");
+  const primera = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: /^Suspender la del/ }) }).first();
+  const boton = primera.getByRole("button", { name: /^Suspender/ });
+  const nombre = (await boton.getAttribute("aria-label"))!.replace("Suspender", "Volver a poner");
+  await boton.click();
+  await expect(page.getByRole("button", { name: nombre })).toBeVisible();
+  await page.getByRole("button", { name: nombre }).click();
+  await expect(page.getByRole("button", { name: nombre.replace("Volver a poner", "Suspender") })).toBeVisible();
+});
+test("un encargo de la página se pide, llega y ofrece avisar", async ({ page }) => {
+  const nombre = `Lucía ${Date.now()}`;
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Marca" }).fill("Marca Rara");
+  await page.getByRole("textbox", { name: "Para quién" }).fill("gato adulto");
+  await page.getByLabel("Tu nombre").fill(nombre);
+  await page.getByLabel("Tu WhatsApp").fill("11 5555 7777");
+  await page.getByRole("button", { name: "Pedir que lo consigan" }).click();
+  await expect(page.getByRole("button", { name: "Pedir otro" })).toBeVisible();
+  await entrarAlPanel(page);
+  await page.goto("/panel/compras");
+  await page.getByRole("checkbox", { name: new RegExp(nombre) }).check();
+  await page.getByRole("button", { name: "Anotar como pedido" }).click();
+  await page.getByRole("article").filter({ hasText: "Marca Rara" }).first().getByRole("button", { name: "Llegó, sumar al stock" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: nombre }).getByRole("link", { name: "Avisar que llegó" })).toHaveAttribute("href", /5491155557777\?text=.*Marca%20Rara/);
+});
+test("la calculadora de la página termina en «Para avisar hoy»", async ({ page }) => {
+  const nombre = `Nora ${Date.now()}`;
+  await page.goto("/");
+  await page.getByLabel("Kilos de la bolsa").fill("15");
+  await page.getByLabel("Gramos por día").fill("350");
+  await expect(page.getByText("42 días")).toBeVisible();
+  await page.getByRole("button", { name: "Avisame antes de que se termine" }).click();
+  const f = page.locator("#calculadora form");
+  await f.locator('[name="nombre"]').fill(nombre);
+  await f.locator('[name="telefono"]').fill(`11${String(Date.now()).slice(-8)}`);
+  await f.locator('[name="descripcion"]').fill("Pedigree");
+  const hace37 = new Date(Date.now() - 37 * 86_400_000).toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
+  await f.locator('[name="fechaCompra"]').fill(hace37);
+  await expect(f.locator('[name="acepta"]')).not.toBeChecked();
+  await f.locator('[name="acepta"]').check();
+  await f.getByRole("button").first().click();
+  await expect(f).toHaveCount(0);
+  await entrarAlPanel(page);
+  await page.goto("/panel/clientes");
+  const fila = page.getByRole("region", { name: "Para avisar hoy" }).getByRole("listitem").filter({ hasText: nombre });
+  await expect(fila).toContainText("le quedan 5 días");
+  await expect(fila.getByRole("link", { name: "Escribirle" })).toHaveAttribute("href", /Pedigree.*baja/);
+  await fila.getByRole("button", { name: "Ya le avisé" }).click();
+  await expect(fila).toHaveCount(0);
+});

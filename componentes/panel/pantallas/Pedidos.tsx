@@ -65,6 +65,7 @@ export function Pedidos({ datos, params }: { datos: DatosDe<"pedidos">; params: 
       <div className="-mx-5 my-4 flex gap-2 overflow-x-auto px-5 py-1 lg:mx-0 lg:flex-wrap lg:px-1">
         {filtros.map(([v, n]) => <button key={v} type="button" className="chip min-h-12" aria-pressed={!consulta && ver === v} onClick={() => { setVer(v); setTexto(""); }}>{n}</button>)}
       </div>
+      <h2 className="sr-only">Resultados</h2>
       {visibles.length === 0 ? <Vacio>{consulta ? "No encontramos ese pedido." : ver === "abiertos" ? "No hay pedidos abiertos." : "No hay pedidos en este estado."}</Vacio> : <ul className="divide-y divide-linea rounded-grande bg-blanco px-5">{visibles.map((p) => <FilaDePedido key={p.id} p={p} />)}</ul>}
     </>
   );

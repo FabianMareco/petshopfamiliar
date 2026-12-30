@@ -285,7 +285,7 @@ export const VISTAS = {
       hoy, piezas,
       productos: productos.filter((p) => p.publicado).map((p) => ({ id: p.id, nombre: p.nombre, marca: p.marca, categoria: p.categoria, contenidoKg: p.contenidoKg, precio: p.precio, imagen: p.imagen })).sort((a, b) => a.nombre.localeCompare(b.nombre, "es")),
       ferias: agendaDeFerias(ferias, hoy, 28).filter((f) => !f.suspendida).map((f) => ({ clave: `${f.feria.id}_${f.fecha}`, lugar: f.feria.lugar, direccion: f.feria.direccion, fecha: f.fecha, desde: f.feria.desde, hasta: f.feria.hasta })),
-      sitio: { whatsapp: sitio.whatsapp, instagram: sitio.instagram, horarios: sitio.horarios, zonas: sitio.zonas, logo: sitio.logo },
+      sitio: { whatsapp: sitio.whatsapp, instagram: sitio.instagram, horarios: sitio.horarios, zonas: sitio.zonas, textos: sitio.textosPiezas, pagina: URL_SITIO.replace(/^https?:\/\//, "") },
     };
   }),
   numeros: vista(D, async (ctx, { por }) => {

@@ -1,7 +1,7 @@
 import planilla from "@/data/productos.json";
 import type { Almacen } from "@/lib/almacen/tipos";
 import { aSlug } from "@/lib/dominio/formato";
-import { FERIAS_INICIALES, FRACCIONADO_INICIAL, SITIO_INICIAL } from "@/lib/dominio/predeterminados";
+import { FERIAS_INICIALES, FRACCIONADO_INICIAL, SITIO_INICIAL } from "@/lib/dominio/inicial";
 import type { Producto } from "@/lib/dominio/tipos";
 
 export const PRODUCTOS_INICIALES: Producto[] = planilla.productos.map((p) => ({

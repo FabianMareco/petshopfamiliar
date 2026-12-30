@@ -1,11 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
-import { accionSalir, ejecutarPanel, subirFotoPanel } from "@/app/panel/acciones";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { Calendario, Carrito, Casa, Etiqueta, Lapiz, Lista, Menu, Persona, Puntos, Reparto, Tilde } from "@/componentes/Iconos";
-import type { Rol } from "@/lib/dominio/tipos";
-import { Enlace, ProveedorPanel, useDialogo, usePanel, type Panel } from "./contexto";
+import { Enlace, useDialogo, usePanel } from "./contexto";
 
 const SECCIONES = [
   ["/", "Hoy", Casa],
@@ -29,25 +27,6 @@ export function useAviso() {
     reloj.current = setTimeout(() => setMensaje(""), 4000);
   }, []);
   return { mensaje, avisar };
-}
-
-export function MarcoReal({ rol, nombre, children }: { rol: Rol; nombre: string; children: ReactNode }) {
-  const { mensaje, avisar } = useAviso();
-  const panel = useMemo<Panel>(
-    () => ({
-      base: "/panel", rol, nombre, avisar,
-      ejecutar: ejecutarPanel,
-      subirFoto: (archivo) => {
-        const f = new FormData();
-        f.set("archivo", archivo);
-        return subirFotoPanel(f);
-      },
-      urlComprobante: (id) => `/api/comprobantes/${id}`,
-      salir: () => void accionSalir(),
-    }),
-    [rol, nombre, avisar],
-  );
-  return <ProveedorPanel value={panel}><Marco mensaje={mensaje}>{children}</Marco></ProveedorPanel>;
 }
 
 export function Marco({ mensaje, children, aviso }: { mensaje: string; children: ReactNode; aviso?: ReactNode }) {

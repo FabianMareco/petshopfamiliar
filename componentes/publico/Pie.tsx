@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WhatsApp } from "@/componentes/Iconos";
+import { hora } from "@/lib/dominio/formato";
 import { enlaceWa, telefonoLegible } from "@/lib/dominio/whatsapp";
 import type { SitioPublico } from "@/lib/servicios/publico";
 
@@ -16,7 +17,7 @@ export function Pie({ sitio }: { sitio: SitioPublico }) {
           <h2 className="text-medio">Horarios</h2>
           <ul className="mt-3 text-niebla">
             {sitio.horarios.map((h) => (
-              <li key={h.dias}>{h.dias}, de {h.desde.replace(/^0|:00$/g, "")} a {h.hasta.replace(/^0|:00$/g, "")} h</li>
+              <li key={h.dias}>{h.dias}, de {hora(h.desde)} a {hora(h.hasta)} h</li>
             ))}
           </ul>
         </div>
@@ -47,7 +48,7 @@ export function Pie({ sitio }: { sitio: SitioPublico }) {
           <h2 className="text-medio">Tus derechos</h2>
           <ul className="mt-3 text-niebla">
             {[["/arrepentimiento", "Botón de arrepentimiento"], ["/terminos", "Términos y condiciones"], ["/privacidad", "Privacidad"]].map(([href, n]) => (
-              <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-11 items-center hover:text-blanco">{n}</Link></li>
+              <li key={href}><Link href={href} className="inline-flex min-h-11 items-center hover:text-blanco">{n}</Link></li>
             ))}
             {v.dataFiscalUrl && <li><a className="inline-flex min-h-11 items-center hover:text-blanco" href={v.dataFiscalUrl} rel="noopener">Data Fiscal</a></li>}
           </ul>

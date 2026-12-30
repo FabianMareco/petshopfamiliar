@@ -7,7 +7,9 @@ export async function estilosDelSitio(): Promise<{ color: Paleta; titulo: string
   const c = (n: string) => s.getPropertyValue(`--color-${n}`).trim();
   const titulo = s.getPropertyValue("--fuente-titulo").trim() || "sans-serif";
   const texto = s.getPropertyValue("--fuente-texto").trim() || "sans-serif";
-  await Promise.all([document.fonts.load(`700 40px ${titulo}`), document.fonts.load(`400 40px ${texto}`), document.fonts.load(`700 40px ${texto}`)]);
+  // Solo la primera familia: la de reemplazo apunta a Arial, que en Android no existe, y haría fallar todo.
+  const propia = (f: string) => f.split(",")[0];
+  await Promise.allSettled([document.fonts.load(`700 40px ${propia(titulo)}`), document.fonts.load(`400 40px ${propia(texto)}`), document.fonts.load(`700 40px ${propia(texto)}`)]);
   return { titulo, texto, color: { tinta: c("tinta"), azul: c("azul"), naranja: c("naranja"), nube: c("nube"), blanco: c("blanco"), gris: c("gris"), linea: c("linea"), azulClaro: c("azul-claro") } };
 }
 export function aArchivo(lienzo: HTMLCanvasElement, nombre: string): Promise<File> {

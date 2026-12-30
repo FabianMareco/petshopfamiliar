@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { BotonCopiar } from "@/componentes/ui/BotonCopiar";
 import { AreaTexto, Campo, Casilla, leerDecimal, leerMonto } from "@/componentes/ui/Campo";
 import { fechaHora } from "@/lib/dominio/formato";
-import { TEXTOS_SITIO, TEXTOS_WHATSAPP } from "@/lib/dominio/predeterminados";
+import { TEXTOS_PIEZAS, TEXTOS_SITIO, TEXTOS_WHATSAPP } from "@/lib/dominio/predeterminados";
 import type { Rol, Sitio, Zona } from "@/lib/dominio/tipos";
 import { telefonoLegible } from "@/lib/dominio/whatsapp";
 import type { EntradaDe } from "@/lib/panel/acciones";
@@ -159,7 +159,8 @@ function Zonas({ s }: { s: Sitio }) {
 }
 const NOMBRE_TEXTO: Record<keyof typeof TEXTOS_SITIO, string> = { bajada: "Debajo del título", nosotros: "«Somos una familia»", avisoPrecios: "Aviso sobre los precios", reparto: "Reparto", envioLejos: "Envío a otros barrios", feriasDomingo: "Ferias de los domingos" };
 const NOMBRE_WA: Record<keyof typeof TEXTOS_WHATSAPP, string> = { confirmado: "Pedido confirmado", confirmadoManual: "Pedido confirmado, cargado por ustedes", rechazado: "Comprobante rechazado", pagado: "Pago aprobado", en_reparto: "En camino", entregado: "Entregado", recompra: "Se termina la bolsa" };
-function Textos({ campo, valores, base, nombres, id, titulo, bajada }: { campo: "textos" | "textosWhatsapp"; valores: Record<string, string>; base: Record<string, string>; nombres: Record<string, string>; id: string; titulo: string; bajada: string }) {
+const NOMBRE_PIEZA: Record<keyof typeof TEXTOS_PIEZAS, string> = { oferta: "Oferta", feria: "Feria", llego: "Llegó mercadería", encargo: "Lo conseguimos por pedido", horarios: "Horarios", envio: "Envío sin cargo" };
+function Textos({ campo, valores, base, nombres, id, titulo, bajada }: { campo: "textos" | "textosWhatsapp" | "textosPiezas"; valores: Record<string, string>; base: Record<string, string>; nombres: Record<string, string>; id: string; titulo: string; bajada: string }) {
   const [f, setF] = useState<Record<string, string>>(Object.fromEntries(Object.keys(base).map((k) => [k, valores[k] || base[k]])));
   // Lo que quedó igual al original no se guarda: así, si el original mejora, se actualiza solo.
   const armar = () => ({ [campo]: Object.fromEntries(Object.entries(f).filter(([k, v]) => v.trim() && v.trim() !== base[k])) }) as Cambios;
@@ -236,6 +237,7 @@ export function Ajustes({ datos: d }: { datos: DatosDe<"ajustes"> }) {
       <Kilo key={String(d.fraccionado.habilitado)} d={d} />
       <Textos id="textos" titulo="Textos de la página" bajada="Si borrás uno, vuelve el original." campo="textos" valores={s.textos} base={TEXTOS_SITIO} nombres={NOMBRE_TEXTO} />
       <Textos id="whatsapp" titulo="Mensajes de WhatsApp" bajada="Lo que está entre llaves se completa solo." campo="textosWhatsapp" valores={s.textosWhatsapp} base={TEXTOS_WHATSAPP} nombres={NOMBRE_WA} />
+      <Textos id="piezas" titulo="Textos para Instagram" bajada="Es la sugerencia que acompaña cada historia o publicación." campo="textosPiezas" valores={s.textosPiezas} base={TEXTOS_PIEZAS} nombres={NOMBRE_PIEZA} />
       <Usuarios d={d} />
     </>
   );

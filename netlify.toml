@@ -1,0 +1,11 @@
+# Netlify detecta Next.js y agrega su adaptador solo: no hace falta declarar ningún complemento.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Estas van al navegador a propósito: la clave web de Firebase identifica al proyecto, no da permisos.
+  # Sin esto, el control de secretos de Netlify frena la publicación.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_FIREBASE_API_KEY,NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,NEXT_PUBLIC_FIREBASE_PROJECT_ID,NEXT_PUBLIC_URL_SITIO,NEXT_PUBLIC_URL_DESARROLLADOR,FIREBASE_PROJECT_ID,CLOUDINARY_CLOUD_NAME"

@@ -8,17 +8,30 @@ const TONOS = {
 };
 export type TonoBolsa = keyof typeof TONOS;
 
+const GRANO = {
+  piedras: ["stroke-borde", "stroke-niebla", "stroke-gris"],
+  oscuro: ["stroke-tinta-suave", "stroke-tinta", "stroke-gris"],
+  naranja: ["stroke-naranja", "stroke-naranja-hondo", "stroke-naranja-medio"],
+};
 const ALTO = 156;
-/** Posiciones fijas: un sorteo daría un dibujo distinto en el servidor y en el navegador. */
-const GRANOS = Array.from({ length: 17 * 13 }, (_, i) => {
-  const fila = Math.floor(i / 13);
-  const col = i % 13;
-  const s = Math.sin(i * 12.9898) * 43758.5453;
-  const azar = s - Math.floor(s);
-  const t = Math.sin(i * 78.233 + 3) * 12543.123;
-  const otro = t - Math.floor(t);
-  return { x: 30 + col * 14.5 + (fila % 2) * 7 + azar * 5, y: 6 + fila * 10 + otro * 6, r: 7 + azar * 2.5, giro: Math.round(otro * 180), tono: Math.floor(otro * 3) };
-});
+/**
+ * Posiciones fijas: un sorteo daría un dibujo distinto en el servidor y en el navegador.
+ * Cada grano es un trazo corto de punta redonda y van todos en tres líneas, una por tono:
+ * con un elemento por grano, el catálogo pesaba 2 MB y trababa el celular.
+ */
+const GRANOS = [0, 1, 2].map((tono) =>
+  Array.from({ length: 17 * 13 }, (_, i) => {
+    const fila = Math.floor(i / 13);
+    const col = i % 13;
+    const s = Math.sin(i * 12.9898) * 43758.5453;
+    const azar = s - Math.floor(s);
+    const t = Math.sin(i * 78.233 + 3) * 12543.123;
+    const otro = t - Math.floor(t);
+    if (Math.floor(otro * 3) !== tono) return "";
+    const giro = azar * Math.PI;
+    return `M${Math.round(28 + col * 14.5 + (fila % 2) * 7 + azar * 5)} ${Math.round(6 + fila * 10 + otro * 6)}l${Math.round(Math.cos(giro) * 5)} ${Math.round(Math.sin(giro) * 5)}`;
+  }).join(""),
+);
 
 function renglones(texto: string): string[] {
   const p = texto.split(" ");
@@ -51,7 +64,7 @@ export function Bolsa({
   const n = Math.min(1, Math.max(0, nivel));
   const lineas = renglones(etiqueta);
   const cuerpo = Math.min(30, 200 / Math.max(6, ...lineas.map((l) => l.length)) / 0.56);
-  const grano = contenido === "piedras" ? ["fill-borde", "fill-niebla", "fill-gris"] : tono === "naranja" ? ["fill-tinta-suave", "fill-tinta", "fill-gris"] : ["fill-naranja", "fill-naranja-hondo", "fill-naranja-medio"];
+  const grano = contenido === "piedras" ? GRANO.piedras : tono === "naranja" ? GRANO.oscuro : GRANO.naranja;
   return (
     <svg viewBox="0 0 240 320" className={className} role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
       <defs>
@@ -74,10 +87,8 @@ export function Bolsa({
       <g clipPath={`url(#${id}v)`}>
         <rect x="30" y="110" width="180" height="180" className={tono === "gris" ? "fill-blanco" : "fill-nube"} />
         <g className="nivel-bolsa" data-nivel style={{ transform: `translateY(${128 + (1 - n) * ALTO}px)` }}>
-          <rect x="30" y="10" width="180" height="200" className={grano[1]} />
-          {GRANOS.map((g, i) => (
-            <ellipse key={i} cx={g.x.toFixed(1)} cy={g.y.toFixed(1)} rx={g.r.toFixed(1)} ry={(g.r * 0.78).toFixed(1)} transform={`rotate(${g.giro} ${g.x.toFixed(1)} ${g.y.toFixed(1)})`} className={grano[g.tono]} />
-          ))}
+          <path d="M120 10v200" fill="none" strokeWidth="180" className={grano[1]} />
+          {[1, 2, 0].map((i) => <path key={i} d={GRANOS[i]} fill="none" strokeLinecap="round" strokeWidth={13 + i} className={grano[i]} />)}
         </g>
       </g>
       <path d="M44 128q76-10 152 0 5 78 0 150-76 9-152 0-5-72 0-150Z" fill="none" strokeWidth="4" className={t.costura.replace("fill", "stroke")} />

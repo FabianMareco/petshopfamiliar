@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { after } from "next/server";
-import { MarcoReal } from "@/componentes/panel/Marco";
+import { MarcoReal } from "@/componentes/panel/MarcoReal";
 import { Pantalla } from "@/componentes/panel/Pantalla";
 import type { Rol } from "@/lib/dominio/tipos";
 import { cargarVista, resolverRuta } from "@/lib/panel/vistas";

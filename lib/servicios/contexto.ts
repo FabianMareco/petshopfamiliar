@@ -1,5 +1,5 @@
 import type { Almacen } from "@/lib/almacen/tipos";
-import { FRACCIONADO_INICIAL, SITIO_INICIAL } from "@/lib/dominio/predeterminados";
+import { FRACCIONADO_INICIAL, SITIO_INICIAL } from "@/lib/dominio/inicial";
 import type { Fraccionado, Rol, Sitio } from "@/lib/dominio/tipos";
 
 export interface Actor {

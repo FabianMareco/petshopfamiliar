@@ -32,7 +32,7 @@ export function datosNegocio(s: SitioPublico) {
     "@type": "PetStore",
     name: NOMBRE,
     url: URL_SITIO,
-    image: `${URL_SITIO}/opengraph-image`,
+    image: `${URL_SITIO}/opengraph-image.png`,
     telephone: `+${s.whatsapp}`,
     currenciesAccepted: "ARS",
     address: { "@type": "PostalAddress", ...(s.vendedor.direccion ? { streetAddress: s.vendedor.direccion } : {}), addressLocality: "Lomas del Mirador", addressRegion: "Buenos Aires", addressCountry: "AR" },

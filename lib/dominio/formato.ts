@@ -63,6 +63,10 @@ export function fechaHora(instante: string): string {
     hour12: false,
   }).format(new Date(instante));
 }
+/** «09:00» → «9», «14:30» → «14:30». */
+export function hora(h: string): string {
+  return h.replace(/^0/, "").replace(/:00$/, "");
+}
 export function capitalizar(texto: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }

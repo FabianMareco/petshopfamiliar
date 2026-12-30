@@ -5,7 +5,7 @@ import { conAumento, costoPorUnidad, duracionDias, fechasDeConsumo, ganancia, re
 import { calcularEnvio } from "@/lib/dominio/envio";
 import { fechasDeFeria, proximaFeria } from "@/lib/dominio/ferias";
 import { fechaLocal, lunesDe, pesos } from "@/lib/dominio/formato";
-import { FERIAS_INICIALES, SITIO_INICIAL } from "@/lib/dominio/predeterminados";
+import { FERIAS_INICIALES, SITIO_INICIAL } from "@/lib/dominio/inicial";
 import { enlaceWa, telefonoValido, telefonoWa } from "@/lib/dominio/whatsapp";
 
 describe("precios y ganancia", () => {

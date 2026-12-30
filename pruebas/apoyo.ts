@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { AlmacenMemoria } from "@/lib/almacen/memoria";
 import type { Almacen } from "@/lib/almacen/tipos";
-import { SITIO_INICIAL } from "@/lib/dominio/predeterminados";
+import { SITIO_INICIAL } from "@/lib/dominio/inicial";
 import type { Producto, Sitio } from "@/lib/dominio/tipos";
 import type { Actor, Ctx } from "@/lib/servicios/contexto";
 import { pedidoWeb, type PedidoWeb } from "@/lib/servicios/esquemas";

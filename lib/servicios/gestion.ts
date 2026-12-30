@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { agendaDeFerias } from "@/lib/dominio/ferias";
 import { diasEntre, fechaLocal, sumarDias } from "@/lib/dominio/formato";
-import { TEXTOS_SITIO, TEXTOS_WHATSAPP } from "@/lib/dominio/predeterminados";
+import { TEXTOS_PIEZAS, TEXTOS_SITIO, TEXTOS_WHATSAPP } from "@/lib/dominio/predeterminados";
 import { disponible } from "@/lib/dominio/stock";
 import type { Cliente, Consumo, Encargo, Feria, Producto, Reserva, Sitio } from "@/lib/dominio/tipos";
 import { DIAS_DE_ANTICIPO } from "@/lib/dominio/calculos";
@@ -55,6 +55,7 @@ export const esquemaAjustes = z
       .max(60),
     textos: textos(TEXTOS_SITIO),
     textosWhatsapp: textos(TEXTOS_WHATSAPP),
+    textosPiezas: textos(TEXTOS_PIEZAS),
     diasGuardaComprobantes: z.number().int().min(30).max(730),
   })
   .partial()

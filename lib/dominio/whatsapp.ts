@@ -32,11 +32,14 @@ export function mensajeCarrito(
   );
   return `Hola, quiero hacer este pedido:\n${lineas.join("\n")}\n\nMi barrio es: `.replaceAll("\u00a0", " ");
 }
+export function rellenar(plantilla: string, datos: Record<string, string>): string {
+  return plantilla.replace(/\{(\w+)\}/g, (_, k: string) => datos[k] ?? "").replaceAll("\u00a0", " ").trim();
+}
 export function completarTexto(
   sitio: Pick<Sitio, "textosWhatsapp">,
   clave: ClaveWhatsapp,
   datos: Record<string, string>,
 ): string {
   const plantilla = sitio.textosWhatsapp[clave]?.trim() || TEXTOS_WHATSAPP[clave];
-  return plantilla.replace(/\{(\w+)\}/g, (_, k: string) => datos[k] ?? "").replaceAll("\u00a0", " ").trim();
+  return rellenar(plantilla, datos);
 }

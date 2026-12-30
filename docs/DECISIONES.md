@@ -51,3 +51,21 @@
 - **Ventas y ganancia van en dos gráficos,** cada uno con su escala y una sola serie, más una tabla con los mismos datos.
 - **Si llega una compra con un encargo, el encargo pasa solo a «llegó»** y ofrece el mensaje para avisar.
 - **La lista «Para avisar hoy» se corta a los 14 días** de terminada la bolsa: después ya compró en otro lado y el mensaje molesta.
+
+## Fase 5: historias y publicaciones
+
+- **Las piezas se dibujan a 1080 px reales y la pantalla solo muestra una copia achicada.** El archivo sale igual, byte por byte, con densidad 1 y con densidad 3; hay una prueba.
+- **La letra se achica hasta entrar.** Se probó con precios de cuatro a siete cifras.
+- **Las historias dejan libres 250 px arriba y 300 abajo,** donde Instagram pone sus botones.
+- **Si cambia el producto o el precio, el texto sugerido se rearma** aunque lo hayan editado: un precio viejo publicado es peor que volver a escribir una línea.
+- **La fuente de reemplazo no se carga a propósito.** Apunta a Arial, que en Android no existe, y hacía fallar todo el dibujo. Apareció al mirar las imágenes, no en la primera versión de la prueba, que solo medía el tamaño; ahora también revisa los colores.
+
+## Fase 6: salida
+
+- **La prueba de fuga mira también el JavaScript.** Encontró que los valores iniciales del panel, con el nombre de un campo interno, viajaban en el código del sitio. No llevaban ningún monto, pero se separaron en `lib/dominio/inicial.ts`.
+- **«Precio por kilo» puede aparecer como nombre de campo en el programa, nunca como dato.** Mientras la venta por kilo esté apagada, no está ni en el HTML ni en las respuestas.
+- **Los granos de la bolsa pasaron de 221 elementos a 3 trazos.** El catálogo bajó de 2 MB a 350 KB de HTML y Lighthouse móvil, de 82 a 98.
+- **`/demo` corre entero en el navegador,** con las mismas pantallas y una base en memoria. No carga las acciones del servidor. Marcas, precios, personas y teléfonos son inventados, y al recargar vuelve a empezar.
+- **Las páginas legales describen lo que la página hace de verdad** y muestran solo los datos fiscales cargados. Son un punto de partida: que las revise el contador.
+- **El arrepentimiento entrega el código en el momento,** sin cuenta y sin exigir el número de pedido.
+- **Lighthouse móvil, en local:** inicio 98, catálogo 98, ficha 99; accesibilidad 100 en las tres. Hay que repetirlo sobre la vista previa.
