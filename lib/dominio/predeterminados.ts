@@ -20,6 +20,7 @@ export type ClaveTexto = keyof typeof TEXTOS_SITIO;
 export const TEXTOS_WHATSAPP = {
   confirmado:
     "Hola, {nombre}. Tu pedido {numero} está confirmado. Total: {total}. Podés ver los datos para transferir y subir el comprobante acá: {enlace}",
+  confirmadoManual: "Hola, {nombre}. Tu pedido {numero} está confirmado. Total: {total}. {transferencia} Podés ver cómo va acá: {enlace}",
   rechazado: "Hola, {nombre}. No pudimos aprobar el comprobante del pedido {numero}: {motivo}. Podés subir otro acá: {enlace}",
   pagado: "Hola, {nombre}. Ya vimos tu pago del pedido {numero}. Lo preparamos y te avisamos cuando salga.",
   en_reparto: "Hola, {nombre}. Vamos en camino con tu pedido {numero}.",

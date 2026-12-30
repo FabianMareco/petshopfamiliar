@@ -31,3 +31,15 @@
 - **Lo que ve el cliente se arma en `pedidoPublico.ts`.** El historial interno guarda quién hizo cada cosa, y esos nombres no salen.
 - **Arrepentimiento y baja no confirman si un pedido existe,** porque no piden cuenta.
 - **Sin probar acá:** la ventana real de Google (este entorno bloquea `apis.google.com`) y las subidas a Cloudinary (no hay claves). La validación del ingreso sí se probó contra el emulador de Auth.
+
+## Fase 3: panel, parte 1
+
+- **Una sola puerta de escritura.** Todas las acciones del panel pasan por `ejecutarPanel`, que controla sesión, rol y datos antes de hacer nada. Cada acción declara quién puede usarla en `lib/panel/acciones.ts`; una prueba las recorre todas.
+- **El rol reparto recibe un objeto propio,** armado campo a campo: sin costos, sin historial, sin correo del cliente. No elige el día y solo puede tocar las entregas de hoy o atrasadas.
+- **La venta por kilo no está entre los ajustes.** Tiene su acción, y el formulario de Ajustes rechaza cualquier campo que no conozca. No hay otro camino para encenderla.
+- **El aumento manda los precios que se vieron.** Si alguno cambió entre la vista previa y el toque en «Aplicar», no se aplica nada. Deshacer respeta lo que se haya corregido a mano después.
+- **Un pedido cargado por la familia se puede aprobar sin archivo,** con una confirmación expresa: el comprobante suele llegar por WhatsApp. Uno de la página siempre necesita el archivo.
+- **El límite de intentos cuenta solo los ingresos fallidos.** Si contara todos, una familia con varios celulares se bloquearía sola.
+- **La limpieza corre al abrir «Hoy»:** archiva pedidos vencidos hace una semana y borra comprobantes de más de 90 días. El plan gratuito no necesita así una tarea programada.
+- **Los usuarios nuevos reciben un enlace para elegir su contraseña.** Nadie más la conoce.
+- **«Dejar así» en «Para completar».** Varios valores iniciales son una decisión válida (sin mínimo de compra, 24 horas para transferir) y la tarjeta tiene que poder vaciarse.
