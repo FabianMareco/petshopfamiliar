@@ -24,6 +24,10 @@ export const NOMBRE_ESTADO: Record<EstadoPedido, string> = {
   cancelado: "Cancelado",
   no_entregado: "No se pudo entregar",
 };
+/** Al cliente se le habla distinto que en el panel. */
+export function nombreParaCliente(estado: EstadoPedido): string {
+  return estado === "a_confirmar" ? "Lo estamos revisando" : NOMBRE_ESTADO[estado];
+}
 /** Cuánto se llenó la bolsa del seguimiento. */
 export const NIVEL_ESTADO: Record<EstadoPedido, number> = {
   a_confirmar: 0.12,

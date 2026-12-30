@@ -17,3 +17,17 @@
 - **Mataderos se cargó como «a cotizar» con nota propia:** el radio no está definido.
 - **El crédito del pie enlaza solo si se define `NEXT_PUBLIC_URL_DESARROLLADOR`:** la dirección no figura en el plan.
 - **«Precio sin impuestos nacionales» aparece cuando el contador diga qué IVA corresponde.** Calcularlo con un porcentaje supuesto sería informar algo falso.
+
+## Fase 2: pedidos
+
+- **Las reservas viven en `reservas/{productoId}`, con vencimiento por pedido.** Una transacción lee un solo documento por producto y descarta las vencidas en ese momento. Al subir el comprobante, la reserva deja de vencer.
+- **Lo que no alcanza se puede encargar igual.** El pedido queda «para confirmar» y nunca se sobrevende: si la familia sigue sin stock, se aparta solo lo que hay.
+- **La revisión también se salta con tarifa fija de zona,** no solo con envío sin cargo: el total ya está cerrado.
+- **Un pedido vencido no recibe comprobantes.** Su mercadería pudo venderse. Se le pide que escriba y la familia lo reabre con un toque.
+- **La sesión se decide por cómo entró la persona.** Firebase une en una misma cuenta el correo con contraseña y el de Google, así que mirar solo el rol dejaría entrar al panel con Google. Se comprueba `sign_in_provider`.
+- **La ventana de Google se precarga al mostrar el botón:** Safari bloquea las que se abren tarde.
+- **Las fotos se achican en el celular a 2000 px.** Netlify corta los envíos cerca de 4,5 MB, por debajo de los 5 MB del plan. Un PDF más pesado que eso recibe el pedido de mandar una captura.
+- **El tipo de archivo sale del contenido** (primeros bytes) y se descarta lo que declare el navegador.
+- **Lo que ve el cliente se arma en `pedidoPublico.ts`.** El historial interno guarda quién hizo cada cosa, y esos nombres no salen.
+- **Arrepentimiento y baja no confirman si un pedido existe,** porque no piden cuenta.
+- **Sin probar acá:** la ventana real de Google (este entorno bloquea `apis.google.com`) y las subidas a Cloudinary (no hay claves). La validación del ingreso sí se probó contra el emulador de Auth.
